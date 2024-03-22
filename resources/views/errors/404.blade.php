@@ -1,5 +1,5 @@
 @extends('errors.illustrated-layout')
 
-@section('title', __('Not Found'))
+@section('title', __('Não encontrado'))
 @section('code', '404')
-@section('message', __('Not Found'))
+@section('message', __('Não encontrado'))

@@ -29,6 +29,7 @@
         "barryvdh/laravel-debugbar": "^3.2",
         "fakerphp/faker": "^1.21",
         "laravel/ui": "^4.0",
+        "lucascudo/laravel-pt-br-localization": "^2.1",
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^7.0",
         "phpunit/phpunit": "^10.0",

@@ -6,8 +6,8 @@
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel">
             <div class="pull-left image">
-                <img src="{{asset(config('settings.system_logo'))}}" class="img-circle"
-                     alt="User Image"/>
+                <img src="{{--{{asset(config('settings.system_logo'))}}--}}{{asset("images/GED-IOP-Icon.webp")}}" class="img-circle"
+                     alt="Imagem de Usuário"/>
             </div>
             <div class="pull-left info">
                 @if (Auth::guest())
@@ -23,7 +23,7 @@
         <!-- search form (Optional) -->
         <form action="#" method="get" class="sidebar-form">
             <div class="input-group">
-                <input type="text" name="q" class="form-control" placeholder="Search..."/>
+                <input type="text" name="q" class="form-control" placeholder="Pesquisar..."/>
           <span class="input-group-btn">
             <button type='submit' name='search' id='search-btn' class="btn btn-flat"><i class="fa fa-search"></i>
             </button>

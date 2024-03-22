@@ -35,7 +35,7 @@
         {!! $errors->first("tags",'<span class="help-block">:message</span>') !!}
     </div>
 @endif
-{!! Form::bsTextarea('description',null,['class'=>'form-control b-wysihtml5-editor']) !!}
+{!! Form::bsTextarea('description',null,['class'=>'form-control b-wysihtml5-editor'],'Descrição') !!}
 
 
 {{--additional Attributes--}}
@@ -50,7 +50,7 @@
 
 <!-- Submit Field -->
 <div class="form-group col-sm-12">
-    {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
-    {!! Form::submit('Save & Upload', ['class' => 'btn btn-primary','name'=>'savnup']) !!}
-    <a href="{!! route('documents.index') !!}" class="btn btn-default">Cancel</a>
+    {!! Form::submit('Salvar', ['class' => 'btn btn-primary']) !!}
+    {!! Form::submit('Salvar & Enviar', ['class' => 'btn btn-primary','name'=>'savnup']) !!}
+    <a href="{!! route('documents.index') !!}" class="btn btn-default">Cancelar</a>
 </div>

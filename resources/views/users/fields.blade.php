@@ -46,7 +46,7 @@
 @endcan
 <div class="box box-primary">
     <div class="box-header no-border">
-        <h3 class="box-title">User Detail</h3>
+        <h3 class="box-title">Detalhes de Usuário</h3>
 
         <div class="box-tools pull-right">
             <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
@@ -57,7 +57,7 @@
         <div class="row">
             <!-- Name Field -->
             <div class="form-group col-sm-6 {{ $errors->has('name') ? 'has-error' :'' }}">
-                {!! Form::label('name', 'Name:') !!}
+                {!! Form::label('name', 'Nome:') !!}
                 {!! Form::text('name', null, ['class' => 'form-control']) !!}
                 {!! $errors->first('name','<span class="help-block">:message</span>') !!}
             </div>
@@ -73,7 +73,7 @@
 
             <!-- Username Field -->
             <div class="form-group col-sm-6 {{ $errors->has('username') ? 'has-error' :'' }}">
-                {!! Form::label('username', 'Username:') !!}
+                {!! Form::label('username', 'Nome de Usuário:') !!}
                 {!! Form::text('username', null, ['class' => 'form-control']) !!}
                 {!! $errors->first('username','<span class="help-block">:message</span>') !!}
             </div>
@@ -81,14 +81,14 @@
 
             <!-- Address Field -->
             <div class="form-group col-sm-6 {{ $errors->has('address') ? 'has-error' :'' }}">
-                {!! Form::label('address', 'Address:') !!}
+                {!! Form::label('address', 'Endereço:') !!}
                 {!! Form::text('address', null, ['class' => 'form-control']) !!}
                 {!! $errors->first('address','<span class="help-block">:message</span>') !!}
             </div>
 
             <!-- Password Field -->
             <div class="form-group col-sm-6 {{ $errors->has('password') ? 'has-error' :'' }}">
-                {!! Form::label('password', 'Password:') !!}
+                {!! Form::label('password', 'Senha:') !!}
                 {!! Form::text('password', null, ['class' => 'form-control']) !!}
                 {!! $errors->first('password','<span class="help-block">:message</span>') !!}
             </div>
@@ -102,7 +102,7 @@
 
             <!-- Description Field -->
             <div class="form-group col-sm-12 col-lg-12 {{ $errors->has('description') ? 'has-error' :'' }}">
-                {!! Form::label('description', 'Description(Additional Information):') !!}
+                {!! Form::label('description', 'Descrição(Informação Adicional):') !!}
                 {!! Form::textarea('description', null, ['class' => 'form-control b-wysihtml5-editor']) !!}
                 {!! $errors->first('description','<span class="help-block">:message</span>') !!}
             </div>
@@ -112,7 +112,7 @@
 @can('user manage permission')
     <div class="box box-primary">
         <div class="box-header no-border">
-            <h3 class="box-title">Global Permissions</h3>
+            <h3 class="box-title">Permissões Globais</h3>
 
             <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
@@ -124,7 +124,7 @@
                 <div class="col-sm-12">
                     <div class="row">
                         <div class="col-sm-4">
-                            <label class="control-label">User</label><br>
+                            <label class="control-label">Usuário</label><br>
                             @foreach(config('constants.GLOBAL_PERMISSIONS.USERS') as $permission_name=>$permission_label)
                                 <div class="form-group">
                                     <label>
@@ -167,7 +167,7 @@
     </div>
     <div class="box box-primary">
         <div class="box-header no-border">
-            <h3 class="box-title">{{ucfirst(config('settings.tags_label_plural'))}} Wise Permissions</h3>
+            <h3 class="box-title">Permissões de {{ucfirst(config('settings.tags_label_plural'))}}</h3>
             <div class="box-tools pull-right">
                 <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i>
                 </button>
@@ -179,7 +179,7 @@
                     <table class="table">
                         <thead>
                         <tr>
-                            <th>Select {{ucfirst(config('settings.tags_label_singular'))}}</th>
+                            <th>Selecionar {{ucfirst(config('settings.tags_label_singular'))}}</th>
                             @foreach (config('constants.TAG_LEVEL_PERMISSIONS')  as $perm)
                                 <th>{{ucfirst($perm)}}</th>
                             @endforeach
@@ -191,8 +191,8 @@
                         <tfoot>
                         <tr>
                             <td colspan="6">
-                                <button type="button" onclick="addRow()" class="btn btn-info btn-xs">Add
-                                    new {{config('settings.tags_label_singular')}}</button>
+                                <button type="button" onclick="addRow()" class="btn btn-info btn-xs">Adicionar
+                                    nova {{config('settings.tags_label_singular')}}</button>
                             </td>
                         </tr>
                         </tfoot>
@@ -204,6 +204,6 @@
 @endcan
 <!-- Submit Field -->
 <div class="form-group">
-    {!! Form::submit('Save', ['class' => 'btn btn-primary']) !!}
-    <a href="{!! route('users.index') !!}" class="btn btn-default">Cancel</a>
+    {!! Form::submit('Salvar', ['class' => 'btn btn-primary']) !!}
+    <a href="{!! route('users.index') !!}" class="btn btn-default">Cancelar</a>
 </div>

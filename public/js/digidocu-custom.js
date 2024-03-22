@@ -29,8 +29,8 @@ function registerTypeahead() {
 function conformDel(aa, event) {
     event.preventDefault();
     swal({
-        title: "Are you sure?",
-        text: "Once you click, Action can't be undo!",
+        title: "Tem certeza?",
+        text: "Depois de clicar, a ação não pode ser desfeita!",
         icon: "error",
         buttons: true,
         dangerMode: true,
@@ -52,7 +52,7 @@ function readURL(input, preview_selector) {
         if (image_types.includes(getExtension(input.files[0].name))) {
             reader.readAsDataURL(input.files[0]);
         } else {
-            preview_selector.attr('src', "http://dummyimage.com/400x200/3c8dbc/FFFFFF&text=" + input.files[0].name);
+            preview_selector.attr('src', "https://dummyimage.com/400x200/3c8dbc/FFFFFF&text=" + input.files[0].name);
         }
     }
 }

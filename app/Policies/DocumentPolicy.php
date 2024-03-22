@@ -47,6 +47,10 @@ class DocumentPolicy
      */
     public function view(User $user, Document $document)
     {
+        if ($document->user_id == $user->id) {
+            return true;
+        }
+
         if ($user->can('read documents')) {
             return true;
         }

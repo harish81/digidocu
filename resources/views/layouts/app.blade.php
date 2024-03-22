@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <title>@yield('title') | {{config('settings.system_title')}}</title>
@@ -16,6 +16,14 @@
     <link rel="stylesheet" href="{{asset('vendor/bootstrap-tagsinput/css/bootstrap-tagsinput.css')}}">
     <link rel="stylesheet" href="{{asset('css/digidocu-custom.css')}}">
     @yield('css')
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false
+            },
+        }
+    </script>
 </head>
 
 <body class="skin-blue-light sidebar-mini">
@@ -26,19 +34,19 @@
 
             <!-- Logo -->
             <a href="{{route('admin.dashboard')}}" class="hidden-xs logo">
-                <span class="logo-mini"><b>{{config('settings.system_title')[0]}}</b></span>
-                <span class="logo-lg"><b>{{config('settings.system_title')}}</b></span>
+                <span class="logo-mini">{{--<b>{{config('settings.system_title')[0]}}</b>--}}<img src="{{asset("images/GED-IOP-Icon.webp")}}" class="img-circle" alt="Imagem de Usuário"/></span>
+                <span class="logo-lg">{{--<b>{{config('settings.system_title')}}</b>--}}<img src="{{asset("images/GED-IOP-Logo.webp")}}" style="flex: content;justify-content: center;width: 200px;" alt="GED - IOP"></span>
             </a>
 
             <!-- Header Navbar -->
             <nav class="navbar navbar-static-top" role="navigation">
                 <!-- Sidebar toggle button-->
                 <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-                    <span class="sr-only">Toggle navigation</span>
+                    <span class="sr-only">Ativar navegação</span>
                 </a>
 
                 <span style="display: inline-block;width: 71vw;text-align: center;font-size: 20px;line-height: 50px;color: white;" class="visible-xs-inline-block">
-                    <b>{{config('settings.system_title')}}</b>
+{{--                    <b>{{config('settings.system_title')}}</b>--}}<img src="{{asset("images/GED-IOP-Logo.webp")}}" style="flex: content;justify-content: center;width: 200px;" alt="GED - IOP">
                 </span>
                 <!-- Navbar Right Menu -->
                 <div class="navbar-custom-menu">
@@ -48,30 +56,30 @@
                             <!-- Menu Toggle Button -->
                             <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                                 <!-- The user image in the navbar-->
-                                <img src="{{asset(config('settings.system_logo'))}}"
-                                     class="user-image" alt="User Image"/>
+                                <img src="{{/*asset(config('settings.system_logo'))*/asset("images/GED-IOP-Icon.webp")}}"
+                                     class="user-image" alt="Imagem do Usuário"/>
                                 <!-- hidden-xs hides the username on small devices so only the image appears. -->
                                 <span class="hidden-xs">{!! Auth::user()->name !!}</span>
                             </a>
                             <ul class="dropdown-menu">
                                 <!-- The user image in the menu -->
                                 <li class="user-header">
-                                    <img src="{{asset(config('settings.system_logo'))}}"
+                                    <img src="{{/*asset(config('settings.system_logo'))*/asset("images/GED-IOP-Icon.webp")}}"
                                          class="img-circle" alt="User Image"/>
                                     <p>
                                         {!! Auth::user()->name !!}
-                                        <small>Member since {!! Auth::user()->created_at->format('M. Y') !!}</small>
+                                        <small>Membro desde {!! Auth::user()->created_at->format('M. Y') !!}</small>
                                     </p>
                                 </li>
                                 <!-- Menu Footer-->
                                 <li class="user-footer">
                                     <div class="pull-left">
-                                        <a href="{{route('profile.manage')}}" class="btn btn-default btn-flat">Profile</a>
+                                        <a href="{{route('profile.manage')}}" class="btn btn-default btn-flat">Perfil</a>
                                     </div>
                                     <div class="pull-right">
                                         <a href="{!! url('/logout') !!}" class="btn btn-default btn-flat"
                                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                            Sign out
+                                            Sair
                                         </a>
                                         <form id="logout-form" action="{{ url('/logout') }}" method="POST"
                                               style="display: none;">
@@ -101,7 +109,7 @@
                 <!-- Collapsed Hamburger -->
                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                         data-target="#app-navbar-collapse">
-                    <span class="sr-only">Toggle Navigation</span>
+                    <span class="sr-only">Ativar Navegação</span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
@@ -116,14 +124,14 @@
             <div class="collapse navbar-collapse" id="app-navbar-collapse">
                 <!-- Left Side Of Navbar -->
                 <ul class="nav navbar-nav">
-                    <li><a href="{!! url('/home') !!}">Home</a></li>
+                    <li><a href="{!! url('/home') !!}">Início</a></li>
                 </ul>
 
                 <!-- Right Side Of Navbar -->
                 <ul class="nav navbar-nav navbar-right">
                     <!-- Authentication Links -->
-                    <li><a href="{!! url('/login') !!}">Login</a></li>
-                    <li><a href="{!! url('/register') !!}">Register</a></li>
+                    <li><a href="{!! url('/login') !!}">Entrar</a></li>
+                    <li><a href="{!! url('/register') !!}">Registrar</a></li>
                 </ul>
             </div>
         </div>

@@ -18,7 +18,7 @@
             font-weight: 200;
             height: 100vh;
             margin: 0;
-            background-image: url("https://images.unsplash.com/photo-1468779036391-52341f60b55d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1521&q=80");
+            background-image: url("https://images.unsplash.com/photo-1457694587812-e8bf29a43845?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1521&q=80");
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -52,45 +52,48 @@
         }
 
         .links > a {
-            color: #636b6f;
-            padding: 5px 20px;
+            color: white;
+            padding: 8px 25px;
             font-size: 13px;
             font-weight: 600;
             letter-spacing: .1rem;
             text-decoration: none;
             text-transform: uppercase;
             border: 1px solid #636b6f;
-            border-radius: 10px;
+            border-radius: 5px;
         }
 
         .m-b-md {
             margin-bottom: 30px;
         }
     </style>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-<div class="flex-center position-ref full-height">
+
+
+
+
+<div class="flex flex-col justify-center items-center h-screen">
+
+    <div class="content flex items-center">
+        <div class="title mx-auto bg-slate-300 bg-opacity-80 rounded-md p-4">
+            <img src="{{asset("images/GED-IOP-Logo2.webp")}}" alt="GED - IOP">
+        </div>
+    </div>
+
     @if (Route::has('login'))
-        <div class="top-right links">
-            @auth
-                <a href="{{ route('admin.dashboard') }}">Home</a>
-            @else
-                <a href="{{ route('login') }}">Login</a>
-            @endauth
+        <div class="flex items-center mt-6">
+            <div class="links mx-auto">
+                @auth
+                    <a class="bg-sky-500 font-semibold" href="{{ route('admin.dashboard') }}">Painel</a>
+                @else
+                    <a class="bg-sky-600 font-bold shadow-md  hover:bg-sky-500 p-8" href="{{ route('login') }}">Entrar</a>
+                @endauth
+            </div>
         </div>
     @endif
-
-    <div class="content">
-        <div class="title m-b-md">
-            {{config('settings.system_title')}}
-        </div>
-
-{{--        <div class="links">--}}
-{{--            <blockquote>--}}
-{{--                {{$quotes}}--}}
-{{--            </blockquote>--}}
-{{--        </div>--}}
-    </div>
 </div>
+
 </body>
 </html>

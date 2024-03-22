@@ -1,3 +1,4 @@
+@php use Illuminate\Support\ViewErrorBag; @endphp
 @extends('layouts.app')
 @section('title',"Upload ".ucfirst(config('settings.file_label_plural')))
 @section('css')
@@ -23,17 +24,17 @@
                                      src="http://dummyimage.com/400x200/f5f5f5/000000&text=Click+to+upload+{{config('settings.file_label_plural')}}"
                                      alt="Pick a file" height="120"/>
                             </label>
-                            {!! Form::file('files[@{{index}}][file]', ['style'=>'margin:0 auto;','class'=>'image-picker-input']) !!}
-                        </div>
-                    </div>
-                    {!! Form::bsSelect('files[@{{index}}][file_type_id]', $fileTypes, null, ['class'=>'form-control'], ucfirst(config('settings.file_label_singular'))." Type") !!}
-                    {!! Form::bsText('files[@{{index}}][name]', null, [], ucfirst(config('settings.file_label_singular'))." Name") !!}
-                    @foreach ($customFields as $customField)
-                        {!! Form::bsText("files[@{{index}}][custom_fields][$customField->name]",null,['class'=>'form-control typeahead','data-source'=>json_encode($customField->suggestions),'autocomplete'=>is_array($customField->suggestions)?'off':'on'], Str::title(str_replace('_',' ',$customField->name))) !!}
-                    @endforeach
-                </div>
-            </div>
+        {!! Form::file('files[@{{index}}][file]', ['style'=>'margin:0 auto;','class'=>'image-picker-input']) !!}
         </div>
+    </div>
+        {!! Form::bsSelect('files[@{{index}}][file_type_id]', $fileTypes, null, ['class'=>'form-control'], ucfirst(config('settings.file_label_singular'))." Type") !!}
+        {!! Form::bsText('files[@{{index}}][name]', null, [], ucfirst(config('settings.file_label_singular'))." Name") !!}
+        @foreach ($customFields as $customField)
+            {!! Form::bsText("files[@{{index}}][custom_fields][$customField->name]",null,['class'=>'form-control typeahead','data-source'=>json_encode($customField->suggestions),'autocomplete'=>is_array($customField->suggestions)?'off':'on'], Str::title(str_replace('_',' ',$customField->name))) !!}
+        @endforeach
+        </div>
+    </div>
+</div>
     </script>
 
     <script>
@@ -57,7 +58,7 @@
             $("#mainErrors").remove();
             $('form#frmUploads').before('<div id="mainErrors" class="alert alert-danger alert-dismissible">\n' +
                 '<button class="close" data-dismiss="alert" aria-label="close">&times;</button>\n' +
-                '<strong>Your Data Contain Errors, Please Review & Fix These Errors.</strong>\n' +
+                '<strong>Seus dados contêm erros. Revise e corrija esses erros.</strong>\n' +
                 '</div>');
             window.scrollTo(0, 0);
             for (var key in errors) {
@@ -116,7 +117,7 @@
 
         function submitForm(frm) {
             var oldHtmlBtn = $(frm).find("button[type='submit']").html();
-            $(frm).find("button[type='submit']").html('<i class="fa fa-spinner fa-spin"></i> Uploading...').attr("disabled", true);
+            $(frm).find("button[type='submit']").html('<i class="fa fa-spinner fa-spin"></i> Enviando...').attr("disabled", true);
             var formData = new FormData(frm);
             $.ajax({
                 url: '{{route('documents.files.store',$document->id)}}',
@@ -144,25 +145,25 @@
     <section class="content-header">
         <h1>
             Upload {{ucfirst(config('settings.file_label_plural'))}} - <small>{{$document->name}}</small>
-            <button class="btn btn-primary pull-right" onclick="javascript:window.history.back();"><i
+            <button class="btn btn-primary pull-right" onclick="window.history.back();"><i
                     class="fa fa-arrow-left"></i> Back
             </button>
         </h1>
     </section>
     <div class="content">
-        <?php /** @var \Illuminate\Support\ViewErrorBag $errors */ ?>
+        <?php /** @var ViewErrorBag $errors */ ?>
         @if ($errors->any())
             <div class="alert alert-danger alert-dismissible">
                 <button class="close" data-dismiss="alert" aria-label="close">&times;</button>
-                <strong>Check These Errors:</strong>
+                <strong>Verifique estes erros:</strong>
                 {!! implode('', $errors->all('<li>:message</li>'))  !!}
             </div>
         @endif
         @if(!count($fileTypes))
             <div class="alert alert-warning alert-dismissible">
                 <button class="close" data-dismiss="alert" aria-label="close">&times;</button>
-                <strong>There is no {{config('settings.file_label_singular')." type"}},</strong> Please add atleast one.
-                <a href="{{route('fileTypes.create')}}">Add {{config('settings.file_label_singular')." type"}}</a>
+                <strong>Não há {{config('settings.file_label_singular')." type"}},</strong> Adicione pelo menos um.
+                <a href="{{route('fileTypes.create')}}">Adicionar tipo de {{config('settings.file_label_singular')}}</a>
             </div>
         @endif
         {!! Form::open(['route' => ['documents.files.store',$document->id],'files'=>true, 'id'=>'frmUploads']) !!}
@@ -171,9 +172,9 @@
         </div>
         <div style="text-align: center">
             <button type="button" class="btn btn-info btn-sm" onclick="addRow()"><i class="fa fa-plus"></i>
-                Add {{ucfirst(config('settings.file_label_singular'))}}
+                Adicionar {{ucfirst(config('settings.file_label_singular'))}}
             </button>
-            <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-save"></i> Upload</button>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-save"></i> Enviar</button>
         </div>
         {!! Form::close() !!}
     </div>

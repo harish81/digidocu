@@ -1,9 +1,9 @@
 @extends('layouts.app')
-@section('title','Edit '.ucfirst(config('settings.file_label_singular')).' Type')
+@section('title','Editar Tipo de '.ucfirst(config('settings.file_label_singular')))
 @section('content')
     <section class="content-header">
         <h1>
-            {{ucfirst(config('settings.file_label_singular'))}} Type
+            Tipo de {{ucfirst(config('settings.file_label_singular'))}}
         </h1>
    </section>
    <div class="content">

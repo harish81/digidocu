@@ -3,7 +3,7 @@
 @section('content')
     <section class="content-header">
         <h1>
-            Custom Field
+            Campo Personalizado
         </h1>
     </section>
     <div class="content">

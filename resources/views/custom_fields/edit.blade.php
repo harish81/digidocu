@@ -1,9 +1,9 @@
 @extends('layouts.app')
-@section('title','Edit Custom Field')
+@section('title','Editar campo personalizado')
 @section('content')
     <section class="content-header">
         <h1>
-            Custom Field
+            Campo Personalizado
         </h1>
    </section>
    <div class="content">
