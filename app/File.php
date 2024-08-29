@@ -3,15 +3,18 @@
 namespace App;
 
 use Eloquent as Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Class File
  *
  * @package App
  * @version November 15, 2019, 12:21 pm IST
- * @property \App\Document document
- * @property \App\FileType fileType
- * @property \App\User createdBy
+ * @property Document document
+ * @property FileType fileType
+ * @property User createdBy
  * @property string name
  * @property string file
  * @property integer document_id
@@ -19,30 +22,21 @@ use Eloquent as Model;
  * @property integer created_by
  * @property string custom_fields
  * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File query()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereCustomFields($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereDocumentId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereFile($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereFileTypeId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\File whereUpdatedAt($value)
- * @mixin \Eloquent
- * @property string $name
- * @property string $file
- * @property int $document_id
- * @property int $file_type_id
- * @property int $created_by
- * @property array|null $custom_fields
- * @property-read \App\User $createdBy
- * @property-read \App\Document $document
- * @property-read \App\FileType $fileType
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @method static Builder|File newModelQuery()
+ * @method static Builder|File newQuery()
+ * @method static Builder|File query()
+ * @method static Builder|File whereCreatedAt($value)
+ * @method static Builder|File whereCreatedBy($value)
+ * @method static Builder|File whereCustomFields($value)
+ * @method static Builder|File whereDocumentId($value)
+ * @method static Builder|File whereFile($value)
+ * @method static Builder|File whereFileTypeId($value)
+ * @method static Builder|File whereId($value)
+ * @method static Builder|File whereName($value)
+ * @method static Builder|File whereUpdatedAt($value)
+ * @mixin Model
  */
 class File extends Model
 {
@@ -60,7 +54,7 @@ class File extends Model
     ];
 
     /**
-     * The attributes that should be casted to native types.
+     * The attributes that should be cast to native types.
      *
      * @var array
      */
@@ -75,26 +69,28 @@ class File extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function document()
+    public function document(): BelongsTo
     {
-        return $this->belongsTo(\App\Document::class, 'document_id', 'id');
+        return $this->belongsTo(Document::class, 'document_id', 'id');
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function fileType()
+    public function fileType(): BelongsTo
     {
-        return $this->belongsTo(\App\FileType::class, 'file_type_id', 'id');
+        return $this->belongsTo(FileType::class, 'file_type_id', 'id');
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function createdBy()
+    public function createdBy(): BelongsTo
     {
-        return $this->belongsTo(\App\User::class, 'created_by', 'id');
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
+
+
 }

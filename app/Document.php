@@ -2,7 +2,14 @@
 
 namespace App;
 
+use Auth;
 use Eloquent as Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * Class Document
@@ -12,36 +19,36 @@ use Eloquent as Model;
  * @property int $id
  * @property int|null $verified_by
  * @property string|null $verified_at
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\File[] $files
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection|File[] $files
  * @property-read int|null $files_count
  * @property-read mixed $is_verified
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Tag[] $tags
+ * @property-read Collection|Tag[] $tags
  * @property-read int|null $tags_count
- * @property-read \App\User|null $verifiedBy
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document query()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereCustomFields($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereVerifiedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Document whereVerifiedBy($value)
- * @mixin \Eloquent
+ * @property-read User|null $verifiedBy
+ * @method static Builder|Document newModelQuery()
+ * @method static Builder|Document newQuery()
+ * @method static Builder|Document query()
+ * @method static Builder|Document whereCreatedAt($value)
+ * @method static Builder|Document whereCreatedBy($value)
+ * @method static Builder|Document whereCustomFields($value)
+ * @method static Builder|Document whereDescription($value)
+ * @method static Builder|Document whereId($value)
+ * @method static Builder|Document whereName($value)
+ * @method static Builder|Document whereStatus($value)
+ * @method static Builder|Document whereUpdatedAt($value)
+ * @method static Builder|Document whereVerifiedAt($value)
+ * @method static Builder|Document whereVerifiedBy($value)
+ * @mixin Model
  * @property string $name
  * @property string|null $description
  * @property string $status
  * @property int $created_by
  * @property array|null $custom_fields
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Activity[] $activities
+ * @property-read Collection|Activity[] $activities
  * @property-read int|null $activities_count
- * @property-read \App\User $createdBy
+ * @property-read User $createdBy
  */
 class Document extends Model
 {
@@ -59,7 +66,7 @@ class Document extends Model
     ];
 
     /**
-     * The attributes that should be casted to native types.
+     * The attributes that should be cast to native types.
      *
      * @var array
      */
@@ -78,7 +85,7 @@ class Document extends Model
      *
      * @var array
      */
-    public static $rules = [
+    public static array $rules = [
         'name' => 'required',
         'description' => 'nullable',
         'tags' => 'required',
@@ -86,49 +93,50 @@ class Document extends Model
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function createdBy()
+    public function createdBy(): BelongsTo
     {
-        return $this->belongsTo(\App\User::class, 'created_by', 'id');
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function verifiedBy()
+    public function verifiedBy(): BelongsTo
     {
-        return $this->belongsTo(\App\User::class, 'verified_by', 'id');
+        return $this->belongsTo(User::class, 'verified_by', 'id');
     }
 
-    public function tags()
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class,'documents_tags','document_id','tag_id');
     }
 
-    public function getIsVerifiedAttribute()
+    public function getIsVerifiedAttribute(): bool
     {
-        return !empty($this->verified_by) && !empty($this->verified_at) && $this->status==config('constants.STATUS.APPROVED');
+        return !empty($this->verified_by) && !empty($this->verified_at) && $this->status===config('constants.STATUS.APPROVED');
     }
 
-    public function files()
+    public function files(): HasMany
     {
         return $this->hasMany(File::class,'document_id', 'id');
     }
 
-    public function activities()
+    public function activities(): HasMany
     {
         return $this->hasMany(Activity::class,'document_id', 'id')
             ->orderByDesc('id');
     }
 
-    public function newActivity($activity_text,$include_document=true){
+    public function newActivity($activity_text,$include_document=true): void
+    {
         if($include_document){
             $activity_text .= " : ".'<a href="'.route('documents.show',$this->id).'">'.$this->name."</a>";
         }
         Activity::create([
             'activity' => $activity_text,
-            'created_by' => \Auth::id(),
+            'created_by' => Auth::id(),
             'document_id' => $this->id,
         ]);
     }

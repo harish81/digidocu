@@ -3,6 +3,11 @@
 namespace App;
 
 use Eloquent as Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 
 /**
  * Class Tag
@@ -15,21 +20,21 @@ use Eloquent as Model;
  * @property integer created_by
  * @property string custom_fields
  * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Document[] $documents
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection|Document[] $documents
  * @property-read int|null $documents_count
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag query()
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereColor($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereCustomFields($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder|\App\Tag whereUpdatedAt($value)
- * @mixin \Eloquent
+ * @method static Builder|Tag newModelQuery()
+ * @method static Builder|Tag newQuery()
+ * @method static Builder|Tag query()
+ * @method static Builder|Tag whereColor($value)
+ * @method static Builder|Tag whereCreatedAt($value)
+ * @method static Builder|Tag whereCreatedBy($value)
+ * @method static Builder|Tag whereCustomFields($value)
+ * @method static Builder|Tag whereId($value)
+ * @method static Builder|Tag whereName($value)
+ * @method static Builder|Tag whereUpdatedAt($value)
+ * @mixin Model
  */
 class Tag extends Model
 {
@@ -44,7 +49,7 @@ class Tag extends Model
     ];
 
     /**
-     * The attributes that should be casted to native types.
+     * The attributes that should be cast to native types.
      *
      * @var array
      */
@@ -61,20 +66,20 @@ class Tag extends Model
      *
      * @var array
      */
-    public static $rules = [
+    public static array $rules = [
         'name' => 'required|unique:tags,name',
         'color' => 'required',
     ];
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      **/
-    public function createdBy()
+    public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
-    public function documents()
+    public function documents(): BelongsToMany
     {
         return $this->belongsToMany(Document::class, 'documents_tags', 'tag_id','document_id');
     }

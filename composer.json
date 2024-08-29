@@ -26,6 +26,7 @@
         "yajra/laravel-datatables-oracle": "^10.3.1"
     },
     "require-dev": {
+        "roave/security-advisories": "dev-latest",
         "barryvdh/laravel-debugbar": "^3.2",
         "fakerphp/faker": "^1.21",
         "laravel/ui": "^4.0",

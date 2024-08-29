@@ -9,10 +9,10 @@ class FileObserver
     /**
      * Handle the file "created" event.
      *
-     * @param  \App\File  $file
+     * @param File $file
      * @return void
      */
-    public function created(File $file)
+    public function created(File $file): void
     {
         $doc = $file->document;
         $doc->updated_at = now();
@@ -22,10 +22,10 @@ class FileObserver
     /**
      * Handle the file "updated" event.
      *
-     * @param  \App\File  $file
+     * @param File $file
      * @return void
      */
-    public function updated(File $file)
+    public function updated(File $file): void
     {
         //
     }
@@ -33,10 +33,10 @@ class FileObserver
     /**
      * Handle the file "deleted" event.
      *
-     * @param  \App\File  $file
+     * @param File $file
      * @return void
      */
-    public function deleted(File $file)
+    public function deleted(File $file): void
     {
         $doc = $file->document;
         $doc->updated_at = now();
@@ -46,10 +46,10 @@ class FileObserver
     /**
      * Handle the file "restored" event.
      *
-     * @param  \App\File  $file
+     * @param File $file
      * @return void
      */
-    public function restored(File $file)
+    public function restored(File $file): void
     {
         //
     }
@@ -57,10 +57,10 @@ class FileObserver
     /**
      * Handle the file "force deleted" event.
      *
-     * @param  \App\File  $file
+     * @param File $file
      * @return void
      */
-    public function forceDeleted(File $file)
+    public function forceDeleted(File $file): void
     {
         //
     }

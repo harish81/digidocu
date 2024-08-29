@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Document;
 use App\Tag;
 use App\User;
+use Exception;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 class DocumentPolicy
@@ -15,9 +16,9 @@ class DocumentPolicy
      * Determine whether the user can view any documents.
      * @param User $user
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function viewAny(User $user)
+    public function viewAny(User $user): bool
     {
         if ($user->can('read documents')) {
             return true;
@@ -43,11 +44,11 @@ class DocumentPolicy
      * @param User $user
      * @param Document $document
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function view(User $user, Document $document)
+    public function view(User $user, Document $document): bool
     {
-        if ($document->user_id == $user->id) {
+        if ($document->user_id === $user->id) {
             return true;
         }
 
@@ -76,9 +77,9 @@ class DocumentPolicy
      * Determine whether the user can create documents.
      * @param User $user
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function create(User $user)
+    public function create(User $user): bool
     {
         if ($user->can('create documents')) {
             return true;
@@ -98,9 +99,9 @@ class DocumentPolicy
      * @param User $user
      * @param $tags
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function store(User $user, $tags)
+    public function store(User $user, $tags): bool
     {
         if ($user->can('create documents')) {
             return true;
@@ -123,9 +124,9 @@ class DocumentPolicy
      * @param User $user
      * @param Document $document
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function edit(User $user, Document $document)
+    public function edit(User $user, Document $document): bool
     {
         if ($user->can('update documents')) {
             return true;
@@ -154,9 +155,9 @@ class DocumentPolicy
      * @param Document $document
      * @param $tags
      * @return bool
-     * @throws \Exception
+     * @throws Exception
      */
-    public function update(User $user, Document $document, $tags)
+    public function update(User $user, Document $document, $tags): bool
     {
         if ($user->can('update documents')) {
             return true;
@@ -182,12 +183,12 @@ class DocumentPolicy
     /**
      * Determine whether the user can delete the document.
      *
-     * @param \App\User $user
-     * @param \App\Document $document
-     * @return mixed
-     * @throws \Exception
+     * @param User $user
+     * @param Document $document
+     * @return bool
+     * @throws Exception
      */
-    public function delete(User $user, Document $document)
+    public function delete(User $user, Document $document): bool
     {
 
         if ($user->can('delete documents')) {
@@ -214,12 +215,12 @@ class DocumentPolicy
     /**
      * Determine whether the user can delete the document.
      *
-     * @param \App\User $user
-     * @param \App\Document $document
-     * @return mixed
-     * @throws \Exception
+     * @param User $user
+     * @param Document $document
+     * @return bool
+     * @throws Exception
      */
-    public function verify(User $user, Document $document)
+    public function verify(User $user, Document $document): bool
     {
         if ($user->can('verify documents')) {
             return true;
