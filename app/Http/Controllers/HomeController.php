@@ -94,19 +94,20 @@ class HomeController extends AppBaseController
      */
     public function showFile(Request $request, $dir = 'original', $file = null)
     {
-        $name = $file;
         $attachment = 'inline';
         if($request->has('force')){//for force download
             $attachment = 'attachment';
         }
-        if (!empty($file)) {
-            $fileModels = File::where('file', $file)->get();
-            if ($fileModels->isNotEmpty()) {
-                $fileModel = $fileModels[0];
-                $name = Str::slug($fileModel->document->name). "_" .$fileModel->document->id . "_" . $dir . "_" . Str::slug($fileModel->name);
-                $name .= "." . last(explode('.', $file));
-            }
+        if (empty($file)) {
+            abort(404);
         }
+        $fileModel = File::where('file', $file)->first();
+        if (empty($fileModel)) {
+            abort(404);
+        }
+        $this->authorize('view', $fileModel->document);
+        $name = Str::slug($fileModel->document->name). "_" .$fileModel->document->id . "_" . $dir . "_" . Str::slug($fileModel->name);
+        $name .= "." . last(explode('.', $file));
         $file = storage_path('app/files/' . $dir . '/') . $file;
         return response()->file($file, ['Content-disposition' => $attachment.'; filename="' . $name . '"']);
     }
@@ -114,6 +115,7 @@ class HomeController extends AppBaseController
     public function downloadZip(Request $request, $id, $dir = 'all')
     {
         $document = Document::findOrFail($id);
+        $this->authorize('view', $document);
         $tmpDir = storage_path('app/tmp/');
         if(!file_exists($tmpDir)){
             mkdir($tmpDir,0755,true);
@@ -162,10 +164,14 @@ class HomeController extends AppBaseController
             return redirect()->back();
         }
         $files = explode(",",$files);
-        $docName = Document::whereHas('files',function ($q) use ($files){
+        $document = Document::whereHas('files',function ($q) use ($files){
             return $q->where('file',$files[0]);
-        })->pluck('name')->first();
-        $docName = Str::slug($docName)."_".$varient;
+        })->first();
+        if (empty($document)) {
+            abort(404);
+        }
+        $this->authorize('view', $document);
+        $docName = Str::slug($document->name)."_".$varient;
         $filePaths = [];
         foreach ($files as $file) {
             $filePaths[] = Image::make(storage_path("app/files/$varient/$file"))->encode('data-url');
